@@ -20,7 +20,7 @@ Los nombres van sin sufijo. Agregar los 2 dígitos de la empresa (`CLIE` → `CL
 | CLIE_CLIB | Campos libres de clientes |
 | CUEN_M | Encabezado de cuentas por cobrar. Cliente: `CVE_CLIE`; concepto: `NUM_CPTO`; signo: `SIGNO` |
 | CUEN_DET | Detalle de cuentas por cobrar. Clave: `ID_MOV` |
-| CONC | Conceptos de cuentas por cobrar (`NUM_CPTO`, `SIGNO`) **[POR VERIFICAR]** |
+| CONC | Conceptos de cuentas por cobrar (`NUM_CPTO`, `SIGNO`) |
 | INFCLI | Datos de clientes de mostrador (`MOSTR`), clave `CVE_INFO` = `DAT_MOSTR`: nombre, dirección, RFC y régimen fiscal |
 | INFENVIO | Dirección de envío distinta a la de `CLIE01`, clave `CVE_INFO` = `DAT_ENVIO` (solo si `DAT_ENVIO` ≠ 0): nombre, dirección, guía y paquetería. No tiene teléfono ni correo |
 
@@ -31,7 +31,7 @@ Los nombres van sin sufijo. Agregar los 2 dígitos de la empresa (`CLIE` → `CL
 | PROV_CLIB | Campos libres de proveedores |
 | PAGA_M | Encabezado de cuentas por pagar |
 | PAGA_DET | Detalle de cuentas por pagar |
-| CONP | Conceptos de cuentas por pagar (`NUM_CPTO`, `SIGNO`) **[POR VERIFICAR]** |
+| CONP | Conceptos de cuentas por pagar (`NUM_CPTO`, `SIGNO`) |
 
 ## Inventarios
 | Tabla | Descripción |
@@ -50,9 +50,9 @@ Los nombres van sin sufijo. Agregar los 2 dígitos de la empresa (`CLIE` → `CL
 |---|---|
 | VEND | Vendedores (`CVE_VEND`) |
 | IMPU | Esquemas de impuestos (`CVE_ESQIMPU`) |
-| CFDI | Comprobantes fiscales: `UUID`, `XML_DOC`, `FECHA_CANCELA`, `MOTIVO_CANC` |
-| CFDI_REL | Relación entre CFDI: `UUID`, `TIP_REL`, `CVE_DOC`, `CVE_DOC_REL` |
-| TBLCONTROL | Último consecutivo por tabla (`ID_TABLA`, `ULT_CVE`) **[POR VERIFICAR]** |
+| CFDI | Comprobantes fiscales: `UUID`, `XML_DOC`, `FECHA_CANCELA`, `MOTIVO_CANC` solo lo usa MX |
+| CFDI_REL | Relación entre CFDI: `UUID`, `TIP_REL`, `CVE_DOC`, `CVE_DOC_REL` solo lo usa MX |
+| TBLCONTROL | Último consecutivo por tabla (`ID_TABLA`, `ULT_CVE`)|
 
 ## Ventas
 | Documento | Encabezado | Partidas | Libres de encabezado | Libres de partidas |
@@ -78,8 +78,8 @@ Las partidas de venta usan `PXS` para la cantidad pendiente por surtir.
 |---|---|---|---|---|
 | Compra | COMPC | PAR_COMPC | COMPC_CLIB | PAR_COMPC_CLIB |
 | Orden de compra | COMPO | PAR_COMPO | COMPO_CLIB | PAR_COMPO_CLIB |
-| Recepción **[POR VERIFICAR]** | COMPR | PAR_COMPR | COMPR_CLIB | PAR_COMPR_CLIB |
-| Requisición **[POR VERIFICAR]** | COMPQ | PAR_COMPQ | COMPQ_CLIB | PAR_COMPQ_CLIB |
+| Recepción  | COMPR | PAR_COMPR | COMPR_CLIB | PAR_COMPR_CLIB |
+| Requisición  | COMPQ | PAR_COMPQ | COMPQ_CLIB | PAR_COMPQ_CLIB |
 | Devolución | COMPD | PAR_COMPD | COMPD_CLIB | PAR_COMPD_CLIB |
 
 `TIP_DOC` en compras va en **minúscula**: `c` = compra (COMPC), `o` = orden de compra (COMPO), `d` = devolución (COMPD), `r` = recepción (COMPR), `q` = requisición (COMPQ). Las partidas de compra usan `PXR` para la cantidad pendiente.

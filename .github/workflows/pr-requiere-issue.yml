@@ -1,0 +1,20 @@
+name: PR requiere issue
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar que el PR cierre un issue
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if echo "$BODY" | grep -Eiq '(closes|fixes|resolves|cierra|cierra a|resuelve) #[0-9]+'; then
+            echo "PR enlazado a un issue."
+          else
+            echo "Falta el enlace al issue. Agrega 'Closes #N' en la descripción."
+            exit 1
+          fi

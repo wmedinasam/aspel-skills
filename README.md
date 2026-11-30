@@ -5,6 +5,7 @@ Skills de Claude Code para los sistemas Aspel. Cada carpeta de primer nivel con 
 ## Skills
 
 - [`aspel-sae-internal-works/`](aspel-sae-internal-works/SKILL.md): funcionamiento interno de Aspel SAE y su base de datos (ventas, compras, inventarios, CxC, CxP).
+- [`aspel-coi-internal-works/`](aspel-coi-internal-works/SKILL.md): funcionamiento interno de Aspel COI y su base de datos (catálogo de cuentas, pólizas, periodos y cierres).
 
 ## Flujo de trabajo
 

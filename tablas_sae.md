@@ -65,13 +65,13 @@ Los nombres van sin sufijo. Agregar los 2 dígitos de la empresa (`CLIE` → `CL
 
 `TIP_DOC` en ventas (mayúscula): `C` = cotización (FACTC), `P` = pedido (FACTP), `R` = remisión (FACTR), `F` = factura (FACTF), `D` = devolución (FACTD). Otras letras **[POR VERIFICAR]**.
 
-Las partidas de venta usan `PXS` como cantidad (**[POR VERIFICAR]** significado).
+Las partidas de venta usan `PXS` para la cantidad pendiente por surtir.
 
 | Tabla | Descripción |
 |---|---|
 | FOLIOSF | Folios de documentos de venta: `TIP_DOC`, `FOLIODESDE`, `FOLIOHASTA`, `ULT_DOC` (último folio, lo actualiza SAE), `SERIE`, `AUTOANIO` |
 | OBS_DOCF | Observaciones de documentos de venta y de sus partidas |
-| DOCTOSIGF | Enlace partida a partida entre documentos de venta (`TIP_DOC`, `CVE_DOC`, `PARTIDA`, `TIP_DOC_E`, `CVE_DOC_E`, `PART_E`, `CANT_E`) **[POR VERIFICAR]** convención |
+| DOCTOSIGF | Enlace partida a partida entre documentos de venta. `CANT_E` = cantidad aplicada en el documento actual. Ver «Cantidades parciales» en `reglas_integridad.md` |
 
 ## Compras
 | Documento | Encabezado | Partidas | Libres de encabezado | Libres de partidas |
@@ -82,10 +82,10 @@ Las partidas de venta usan `PXS` como cantidad (**[POR VERIFICAR]** significado)
 | Requisición **[POR VERIFICAR]** | COMPQ | PAR_COMPQ | COMPQ_CLIB | PAR_COMPQ_CLIB |
 | Devolución | COMPD | PAR_COMPD | COMPD_CLIB | PAR_COMPD_CLIB |
 
-`TIP_DOC` en compras va en **minúscula**: `c` = compra (COMPC), `o` = orden de compra (COMPO), `d` = devolución (COMPD), `r` = recepción (COMPR), `q` = requisición (COMPQ). Las partidas de compra usan `PXR` como cantidad (**[POR VERIFICAR]** significado).
+`TIP_DOC` en compras va en **minúscula**: `c` = compra (COMPC), `o` = orden de compra (COMPO), `d` = devolución (COMPD), `r` = recepción (COMPR), `q` = requisición (COMPQ). Las partidas de compra usan `PXR` para la cantidad pendiente.
 
 | Tabla | Descripción |
 |---|---|
 | FOLIOSC | Folios de documentos de compra (`TIP_DOC`, `ULT_DOC`, `SERIE`, `AUTOANIO`) |
 | OBS_DOCC | Observaciones de documentos de compra y de sus partidas |
-| DOCTOSIGC | Enlace entre documentos de compra **[POR VERIFICAR]** convención |
+| DOCTOSIGC | Enlace partida a partida entre documentos de compra. Misma estructura que `DOCTOSIGF` |

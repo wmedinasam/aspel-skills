@@ -12,8 +12,8 @@ Aplicar antes de todo INSERT, UPDATE o DELETE:
 
 ## Claves y llaves
 - **Documento**: encabezado por `TIP_DOC` + `CVE_DOC`; partida por `CVE_DOC` + `NUM_PAR`. `TIP_DOC` en ventas (mayúscula): `C` = cotización, `P` = pedido, `R` = remisión, `F` = factura, `D` = devolución. En compras va en minúscula: `c`, `o`, `d`, `r`, `q`. Al filtrar compras, usar la letra exacta.
-- **Cliente o proveedor en documentos**: `CVE_CLPV` (encabezado de venta y compra). **[POR VERIFICAR]** que coincida con `CLIE01.CLAVE` o `PROV01.CLAVE`.
-- **Cliente en cuentas por cobrar**: `CUEN_M01.CVE_CLIE`. **[POR VERIFICAR]** que coincida con `CLIE01.CLAVE`.
+- **Cliente o proveedor en documentos**: `CVE_CLPV` (encabezado de venta y compra).  que coincida con `CLIE01.CLAVE` o `PROV01.CLAVE`.
+- **Cliente en cuentas por cobrar**: `CUEN_M01.CVE_CLIE`.  que coincida con `CLIE01.CLAVE`.
 - **Movimiento de inventario**: `MINVE01` por `CVE_ART`, `ALMACEN` y `NUM_MOV`.
 
 ## Enlaces entre documentos
@@ -21,8 +21,17 @@ Aplicar antes de todo INSERT, UPDATE o DELETE:
 - La factura puede ser directa o venir de una cotización, un pedido o una remisión.
 - La cotización es el único documento sin documento previo enlazado.
 - No se puede eliminar un documento que tiene un documento enlazado.
-- En el encabezado: `ENLAZADO`, `TIP_DOC_ANT` + `DOC_ANT` (documento previo) y `TIP_DOC_SIG` + `DOC_SIG` (documento siguiente). **[POR VERIFICAR]** cuál lado guarda cada dato.
-- Por partida: `DOCTOSIGF`. **[POR VERIFICAR]** cómo registra cantidades parciales.
+- En el encabezado: `ENLAZADO`, `TIP_DOC_ANT` + `DOC_ANT` (documento previo) y `TIP_DOC_SIG` + `DOC_SIG` (documento siguiente).  cuál lado guarda cada dato.
+- Por partida: `DOCTOSIGF` (ventas) y `DOCTOSIGC` (compras). Ambas tienen la misma estructura.
+
+## Cantidades parciales
+- Cada fila de `DOCTOSIGF` enlaza una partida de un documento con una partida de otro documento.
+- `CANT_E` = cantidad que se aplica en el documento actual.
+- En la partida origen, la cantidad que no se ha aplicado queda en `PXS` (ventas) o `PXR` (compras).
+- Invariante: suma de `CANT_E` de los enlaces desde una partida origen + su `PXS` o `PXR` = cantidad original de esa partida.
+- Ejemplo: pedido de 10 uni de PR001 (`PXS` = 10). Factura de 5: fila con `CANT_E` = 5, `PXS` del pedido queda en 5. Segunda factura de 5 enlazada al mismo pedido: segunda fila con `CANT_E` = 5, `PXS` queda en 0. Dos filas con `CANT_E` = 5 suman 10.
+- `PARTIDA` = partida origen (del documento anterior). `PART_E` = partida del documento nuevo que la enlaza.
+- Una inserción desde fuera de Aspel SAE debe restar `CANT_E` de `PXS`/`PXR` de la partida origen en la misma transacción que el INSERT, igual que con `ULT_DOC`. No dejar `PXS`/`PXR` negativo.
 
 ## Efecto en inventario
 | Documento | Mueve inventario | Nota |

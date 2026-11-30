@@ -36,6 +36,14 @@ description: "Usar cuando se consulte, desarrolle o integre con Aspel SAE o su b
 | Remisión | Entrega de productos al cliente (envío) |
 | Factura | Cobro de productos al cliente |
 | Devolución de venta | El cliente devuelve productos o, si solo incluye servicios y está enlazada a una factura, se ajusta el precio |
+
+
+**Flujo de compra**: alta del proveedor → alta del producto → documento de compra (orden de compra, requisición o compra) → cobro.
+| Documento | Propósito |
+|---|---|
+| Orden de compra | Propuesta de compra pendiente de autorización|
+| Requisición | Solicitud de compra |
+| Compra | Documento de compra final |
 | Devolución de compra | Se devuelven productos al proveedor |
 
 - **Notas de crédito en FEL**: se guardan como devoluciones en el módulo de Ventas.

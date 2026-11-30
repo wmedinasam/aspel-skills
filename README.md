@@ -1,25 +1,42 @@
 # aspel-skills
 
-Skills de Claude Code para los sistemas Aspel. Cada carpeta de primer nivel con un `SKILL.md` es una skill.
+Skills para agentes de IA sobre los sistemas Aspel. Cada carpeta de primer nivel con un `SKILL.md` es una skill.
 
 ## Skills
 
 - [`aspel-sae-internal-works/`](aspel-sae-internal-works/SKILL.md): funcionamiento interno de Aspel SAE y su base de datos (ventas, compras, inventarios, CxC, CxP).
 - [`aspel-coi-internal-works/`](aspel-coi-internal-works/SKILL.md): funcionamiento interno de Aspel COI y su base de datos (catálogo de cuentas, pólizas, periodos y cierres).
+- [`aspel-banco-internal-works/`](aspel-banco-internal-works/SKILL.md): funcionamiento interno de Aspel BANCO y su base de datos (cuentas bancarias, movimientos, conciliación, integración SAE/COI y CFDI).
 
-## Flujo de trabajo
+## Instalación
 
-Los cambios se hacen en este clon. La copia global que usa Claude Code vive en `~/.claude/skills/`.
-
-1. Editar en este repo.
-2. `git commit` y `git push`.
-3. Sincronizar la copia global:
+Requiere `bash` y `rsync`. Desde la raíz del repo:
 
 ```
-cd /home/wally/Documents/Dev/Repos/aspel-skills
-for s in */; do [ -f "$s/SKILL.md" ] && rsync -a --delete "$s" ~/.claude/skills/"$s"; done
+./install.sh claude     # Claude Code      -> ~/.claude/skills/
+./install.sh codex      # Codex            -> ~/.codex/skills/
+./install.sh opencode   # OpenCode         -> ~/.config/opencode/skills/
+./install.sh all        # los tres anteriores
+./install.sh RUTA       # cualquier otra carpeta de skills
 ```
 
-> `--delete` sobrescribe en la copia global cualquier cambio hecho directo allí. Edita siempre en este repo.
+Cada skill se copia a `<destino>/<nombre-de-la-carpeta>/`. Si ya existe una copia con el mismo nombre, se reemplaza por completo, así que cualquier cambio hecho directo en la copia instalada se pierde.
 
-Skill nueva: crear una carpeta con su `SKILL.md` y sincronizar.
+Las rutas base se pueden cambiar con `CLAUDE_HOME`, `CODEX_HOME` o `XDG_CONFIG_HOME`.
+
+### Claude Code
+
+`./install.sh claude`. Las skills quedan disponibles en todos tus proyectos. Para un solo proyecto, instala en `RUTA` = `<proyecto>/.claude/skills`.
+
+### Otros agentes
+
+Cualquier agente que lea archivos Markdown puede usar estas skills:
+
+1. Si el agente tiene un directorio de skills, instala con `./install.sh RUTA`.
+2. Si no lo tiene, indícale la ruta del `SKILL.md` que corresponda en sus instrucciones (por ejemplo, `AGENTS.md`). Los archivos enlazados dentro de cada skill son relativos, así que copia la carpeta completa, no solo el `SKILL.md`.
+
+## Agregar una skill
+
+1. Crear una carpeta de primer nivel con un `SKILL.md`. El campo `name` del frontmatter debe ser igual al nombre de la carpeta.
+2. Agregar una línea en la lista de *Skills* de este README.
+3. Ejecutar `./install.sh` con el destino que corresponda.

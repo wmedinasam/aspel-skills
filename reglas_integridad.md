@@ -72,3 +72,11 @@ Aplicar antes de todo INSERT, UPDATE o DELETE:
 
 ## Campos libres
 - Leer la estructura de cada `*_CLIB` de la empresa antes de usar un `CAMPLIBn`. El tipo puede variar.
+
+## TABLA TBLCONTROL
+- ID_TABLA = 67 (BITA01): Si una herramienta externa inserta movimientos que SAE audita (como cancelaciones, cambios de precios o movimientos al inventario), debe incrementar ULT_CVE donde ID_TABLA = 67 e insertar el registro correspondiente en BITA01 con ese CVE_BITA para no romper la bitácora del sistema.
+
+- ID_TABLA = 75 (INTCOI01): Nunca modificar ni reutilizar CVE_INTCOI manualmente; es el puente de contabilización hacia Aspel COI.
+
+- Bloqueo transaccional: Al obtener el siguiente consecutivo de TBLCONTROL01, el código generado por el agente siempre debe hacerlo dentro de una transacción con hint de bloqueo (UPDATE TBLCONTROL01 WITH (UPDLOCK, ROWLOCK) SET ULT_CVE = ULT_CVE + 1 OUTPUT INSERTED.ULT_CVE WHERE ID_TABLA = @IdTabla) para evitar colisiones si un usuario opera SAE al mismo tiempo.
+

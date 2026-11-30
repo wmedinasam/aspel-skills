@@ -57,3 +57,4 @@ Los IDs con `ULT_CVE` = 0 no tienen consecutivo asignado: tabla vacía o sin uso
 ## Reglas de escritura
 
 No modificar `TBLCONTROL01` directamente sin confirmación. Un `INSERT` externo debe actualizar el `ULT_CVE` de la tabla correspondiente en la misma transacción (ver `reglas_integridad.md`, Protocolo de escritura y Folios).
+

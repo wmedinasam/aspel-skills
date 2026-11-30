@@ -33,6 +33,7 @@ Leer solo los archivos de las filas que apliquen a la tarea:
 - Módulos: Ventas, Compras, Inventarios, Clientes y cuentas por cobrar, Proveedores y cuentas por pagar. Hay tablas propias de cada módulo y tablas compartidas.
 - No cuenta con API propia para conectarse a su base de datos.
 - Los usuarios que pueden ingresar y operar Aspel SAE no se guardan en la base de datos, se guardan en el sistema operativo Windows en una carpeta definida por el implementador de Aspel llamada DAC, dentro de esa carpeta hay una carpeta llamada Perfiles la cual contiene los perfiles de usuario encriptados, por lo que no hay tablas de usuarios ni contraseñas en la base de datos.
+- Aspel SAE es un sistema modular modalidad cliente-servidor, por lo que puede instalarse en un servidor (Windows) y conectarse desde varias estaciones de trabajo. La base de datos se encuentra en el servidor y las estaciones de trabajo se conectan a ella mediante por red interna o vpn.
 
 ## Base de datos
 - **Motor**: MS SQL Server por defecto. También puede usar Paradox (versiones 4.0 y 4.6) o Firebird (versión 5.0 en adelante).

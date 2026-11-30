@@ -8,6 +8,7 @@ description: "Usar cuando se consulte, desarrolle o integre con Aspel SAE o su b
 - **Nombres de tablas o cualquier consulta SQL**: [tablas_sae.md](tablas_sae.md).
 - **Columnas y tipos exactos**: [esquema.csv](esquema.csv) (solo empresa 01 por ahora).
 - **Enlaces, efecto en inventario y siempre antes de INSERT, UPDATE o DELETE**: [reglas_integridad.md](reglas_integridad.md).
+- **Consecutivos (`TBLCONTROL`) y `ID_TABLA` por tabla**: [tblcontrol_ids.md](tblcontrol_ids.md).
 
 ## Instrucciones
 1. Identificar el nombre de la base y el sufijo de la empresa; si no se conocen, preguntar.

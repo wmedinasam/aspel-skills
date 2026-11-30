@@ -52,7 +52,7 @@ Los nombres van sin sufijo. Agregar los 2 dígitos de la empresa (`CLIE` → `CL
 | IMPU | Esquemas de impuestos (`CVE_ESQIMPU`) |
 | CFDI | Comprobantes fiscales: `UUID`, `XML_DOC`, `FECHA_CANCELA`, `MOTIVO_CANC` solo lo usa MX |
 | CFDI_REL | Relación entre CFDI: `UUID`, `TIP_REL`, `CVE_DOC`, `CVE_DOC_REL` solo lo usa MX |
-| TBLCONTROL | Último consecutivo por tabla (`ID_TABLA`, `ULT_CVE`)|
+| TBLCONTROL | Último consecutivo por tabla (`ID_TABLA`, `ULT_CVE`). Mapa de IDs en [tblcontrol_ids.md](tblcontrol_ids.md) |
 
 ## Ventas
 | Documento | Encabezado | Partidas | Libres de encabezado | Libres de partidas |

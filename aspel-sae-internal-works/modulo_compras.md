@@ -17,6 +17,13 @@ Se cruza con [inventarios](modulo_inventarios.md) (movimientos), [proveedores y 
 
 - Las autorizaciones de Ordenes de Compra no vienen nativas del sistema, se requiere un sistema externo que consuma la información de SAE  y desde un Frontend autorice las ordenes, actualmente lo que se hace es que al guardar una Orden de Compra se desarrolló un trigger AFTER INSERT que hace update a la columna BLOQ='S' de la tabla COMPO para bloquear el documento y no pueda enlazarse a un documento de compra hasta que se autorice desde el sistema externo, una vez autorizado se hace un update a la columna BLOQ='N' para permitir enlazarlo a un documento de compra.
 
+## Cadena de compra
+
+- Cadena de compra: Orden de compra → Requisición → Recepción → Compra.
+- La orden de compra es el único documento sin documento previo enlazado.
+- Solo afectan inventario las recepciones y las compras. Si una compra viene de una recepción, la compra ya no afecta inventario, para que el movimiento no se haga dos veces.
+- Las devoluciones de compra solo pueden enlazar recepciones o compras.
+
 ## Tablas
 
 | Documento | Encabezado | Partidas | Libres de encabezado | Libres de partidas |

@@ -22,7 +22,12 @@ Se cruza con [inventarios](modulo_inventarios.md) (movimientos), [proveedores y 
 - Cadena de compra: Orden de compra → Requisición → Recepción → Compra.
 - La orden de compra es el único documento sin documento previo enlazado.
 - Solo afectan inventario las recepciones y las compras. Si una compra viene de una recepción, la compra ya no afecta inventario, para que el movimiento no se haga dos veces.
+- Las partidas de servicio no afectan inventario en la recepción ni en la compra.
 - Las devoluciones de compra solo pueden enlazar recepciones o compras.
+
+## Cuentas contables en las partidas
+
+Si la empresa usa la [integración con COI](modulo_integracion_coi.md), la partida puede ser una cuenta contable (`CVE_ART`) con su departamento (`NUM_ALM` - 500). Esa combinación debe existir en `MULT`.
 
 ## Tablas
 

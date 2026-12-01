@@ -30,4 +30,5 @@ Se cruza con [ventas](modulo_ventas.md) y [compras](modulo_compras.md) (document
 
 - Existencia total: `INVE01.EXIST`. Por almacén: `MULT01.EXIST`.
 - Cada movimiento queda en `MINVE01` con `CVE_CPTO` (concepto en `CONM01`), `SIGNO` y `CVE_FOLIO`.
+- **Cuentas y departamentos de COI**: si la empresa usa la [integración de compras con COI](modulo_integracion_coi.md), hay artículos de servicio que son cuentas contables y almacenes mayores a 500 que son departamentos. Sus filas en `MULT01` son cuentas autorizadas por departamento, no existencias, y no tienen `MINVE01`. Excluirlas de los reportes de existencias, sin tratarlas como error ni borrarlas.
 - **Movimiento de inventario**: `MINVE01` por `CVE_ART`, `ALMACEN` y `NUM_MOV`.

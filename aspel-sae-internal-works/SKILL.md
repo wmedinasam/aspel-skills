@@ -1,6 +1,6 @@
 ---
 name: aspel-sae-internal-works
-description: "Usar cuando se consulte, desarrolle o integre con Aspel SAE o su base de datos (SAE80Empre01, CLIE01, FACTF01, INVE01...): ventas, compras, inventarios, clientes, proveedores, cuentas por cobrar (CxC) o cuentas por pagar (CxP)."
+description: "Usar cuando se consulte, desarrolle o integre con Aspel SAE o su base de datos (SAE80Empre01, CLIE01, FACTF01, INVE01...): ventas, compras, inventarios, clientes, proveedores, cuentas por cobrar (CxC), cuentas por pagar (CxP) o integración de compras con COI."
 ---
 # Aspel SAE: funcionamiento interno
 
@@ -14,12 +14,13 @@ Leer solo los archivos de las filas que apliquen a la tarea:
 | Productos, existencias, almacenes, kits, lotes (`INVE`, `MULT`, `MINVE`) | [modulo_inventarios.md](modulo_inventarios.md) |
 | Clientes, `MOSTR`, saldos por cobrar (`CLIE`, `CUEN_*`, `CONC`) | [modulo_clientes_cxc.md](modulo_clientes_cxc.md) |
 | Proveedores, saldos por pagar (`PROV`, `PAGA_*`, `CONP`) | [modulo_proveedores_cxp.md](modulo_proveedores_cxp.md) |
+| Cuentas de COI como artículos, departamentos como almacenes (501, 502...), póliza de compras | [modulo_integracion_coi.md](modulo_integracion_coi.md) |
 | Moneda, impuestos, campos libres, convenciones de nombres | [tablas_sae.md](tablas_sae.md) |
 | Enlaces, folios, cantidades parciales, estado o cancelación de documentos | [reglas_integridad.md](reglas_integridad.md) |
 | Consecutivos (`TBLCONTROL`) e `ID_TABLA` | [tblcontrol_ids.md](tblcontrol_ids.md) |
 | Columnas y tipos exactos (solo empresa 01) | Buscar la tabla en [esquema.csv](esquema.csv) (`grep '^FACTF01,' esquema.csv`), sin leerlo completo |
 
-- **Si la tarea cruza módulos**, leer todos los implicados. Facturar: ventas + inventarios + clientes/CxC. Comprar: compras + inventarios + proveedores/CxP.
+- **Si la tarea cruza módulos**, leer todos los implicados. Facturar: ventas + inventarios + clientes/CxC. Comprar: compras + inventarios + proveedores/CxP. Contabilizar compras: compras + integración con COI + skill `aspel-coi-internal-works`.
 - **Antes de INSERT, UPDATE o DELETE**, leer siempre [reglas_integridad.md](reglas_integridad.md), además de los módulos implicados.
 
 ## Instrucciones

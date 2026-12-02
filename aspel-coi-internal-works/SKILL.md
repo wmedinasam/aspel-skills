@@ -1,6 +1,8 @@
 ---
 name: aspel-coi-internal-works
 description: "Usar cuando se consulte, desarrolle o integre con Aspel COI o su base de datos (COI80Empre01): movimientos contables, cuentas contables, catálogo de cuentas, pólizas, estados financieros, reportes contables, etc."
+metadata:
+  version: "1.0.0"
 ---
 
 # Aspel COI: funcionamiento interno

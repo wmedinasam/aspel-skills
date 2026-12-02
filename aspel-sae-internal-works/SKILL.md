@@ -1,6 +1,8 @@
 ---
 name: aspel-sae-internal-works
 description: "Usar cuando se consulte, desarrolle o integre con Aspel SAE o su base de datos (SAE80Empre01, CLIE01, FACTF01, INVE01...): ventas, compras, inventarios, clientes, proveedores, cuentas por cobrar (CxC), cuentas por pagar (CxP) o integración de compras con COI."
+metadata:
+  version: "1.0.0"
 ---
 # Aspel SAE: funcionamiento interno
 

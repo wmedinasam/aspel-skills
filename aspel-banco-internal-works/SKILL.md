@@ -1,6 +1,8 @@
 ---
 name: aspel-banco-internal-works
 description: Usar cuando se consulte, desarrolle o integre con Aspel BANCO o su base de datos (BAN40EMPRE01): Movimientos Bancarios, Cuentas Bancarias, Conciliación Bancaria, Estados de Cuenta, Reportes Bancarios, etc.
+metadata:
+  version: "1.0.0"
 ---
 # Aspel BANCO: funcionamiento interno
 

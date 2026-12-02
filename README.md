@@ -8,15 +8,33 @@ Skills para agentes de IA sobre los sistemas Aspel. Cada carpeta de primer nivel
 - [`aspel-coi-internal-works/`](aspel-coi-internal-works/SKILL.md): funcionamiento interno de Aspel COI y su base de datos (catálogo de cuentas, pólizas, periodos y cierres).
 - [`aspel-banco-internal-works/`](aspel-banco-internal-works/SKILL.md): funcionamiento interno de Aspel BANCO y su base de datos (cuentas bancarias, movimientos, conciliación, integración SAE/COI y CFDI).
 
+## Borradores
+
+Estas skills están en borrador y no se instalan (`.draft`):
+
+- `aspel-noi-internal-works/`: Aspel NOI (nómina).
+- `aspel-prod-internal-works/`: Aspel PROD (producción).
+
+## Compatibilidad por agente
+
+| Agente | Cómo usar las skills |
+|---|---|
+| Claude Code | `./install.sh claude` |
+| Codex | `./install.sh codex` |
+| OpenCode | `./install.sh opencode` |
+| Otros con `~/.agents/skills` | `./install.sh agents` |
+| Cursor, Copilot, Gemini u otros sin soporte de skills | Indicar en sus instrucciones la ruta del `SKILL.md`, o usar `AGENTS.md` del repo |
+
 ## Instalación
 
-Requiere `bash` y `rsync`. Desde la raíz del repo:
+Requiere `bash`. Usa `rsync` si está disponible; si no, copia con `cp`. Desde la raíz del repo:
 
 ```
 ./install.sh claude     # Claude Code      -> ~/.claude/skills/
 ./install.sh codex      # Codex            -> ~/.codex/skills/
 ./install.sh opencode   # OpenCode         -> ~/.config/opencode/skills/
-./install.sh all        # los tres anteriores
+./install.sh agents     # ~/.agents/skills
+./install.sh all        # los cuatro anteriores
 ./install.sh RUTA       # cualquier otra carpeta de skills
 ```
 
@@ -39,4 +57,5 @@ Cualquier agente que lea archivos Markdown puede usar estas skills:
 
 1. Crear una carpeta de primer nivel con un `SKILL.md`. El campo `name` del frontmatter debe ser igual al nombre de la carpeta.
 2. Agregar una línea en la lista de *Skills* de este README.
-3. Ejecutar `./install.sh` con el destino que corresponda.
+3. Si la skill está lista para uso, no crear `.draft`. Si no, crear un archivo `.draft` en su carpeta.
+4. Ejecutar `./install.sh` con el destino que corresponda.

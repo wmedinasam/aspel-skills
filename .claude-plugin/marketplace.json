@@ -1,0 +1,11 @@
+{
+  "name": "aspel-skills",
+  "owner": { "name": "wmedinasam" },
+  "plugins": [
+    {
+      "name": "aspel-skills",
+      "source": "./",
+      "description": "Skills de Aspel SAE, COI y BANCO para agentes de IA"
+    }
+  ]
+}

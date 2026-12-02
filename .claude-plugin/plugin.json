@@ -1,0 +1,10 @@
+{
+  "name": "aspel-skills",
+  "version": "1.0.0",
+  "description": "Skills de Aspel SAE, COI y BANCO para agentes de IA",
+  "skills": [
+    "./aspel-sae-internal-works",
+    "./aspel-coi-internal-works",
+    "./aspel-banco-internal-works"
+  ]
+}
